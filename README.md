@@ -2,6 +2,8 @@
 
 A Go web application that converts plain text into ASCII art using character patterns stored in banner files. It was built as a web development learning project.
 
+**[Live demo](https://ascii-art-web-ufzy.onrender.com/ascii-art)** — hosted on Render's free tier. The first visit after inactivity may take longer to load.
+
 ## Features
 
 - Generate ASCII art using Standard, Shadow or Thinkertoy banners.
@@ -58,4 +60,4 @@ go build -o app .
 
 The tests cover generation, export, visitor isolation, all-banner previews, themes and invalid input.
 
-For a Render web service, use Go as the runtime, the `master` branch, build command `go test ./... && go build -o app .` and start command `./app`. No database or secrets are required. A live URL will be added only after deployment has been verified.
+For a Render web service, use Go as the runtime, the `master` branch, build command `go test ./... && go build -o app .` and start command `./app`. No database or secrets are required. The application was successfully deployed on Render on December 4, 2026. The deployment logs confirmed that the test suite passed and the build succeeded.
