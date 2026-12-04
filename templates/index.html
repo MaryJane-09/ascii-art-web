@@ -24,6 +24,7 @@
 
                 <textarea
                     name="input"
+                    maxlength="500"
                     placeholder="Enter text here..."
                     required>{{.Input}}</textarea>
 
@@ -45,6 +46,8 @@
                     </option>
                 </select>
 
+                <input type="hidden" name="mode" value="{{.Mode}}">
+
                 <div class="buttons">
 
                     <button type="submit" name="action" value="generate">
@@ -62,7 +65,7 @@
 
                                 <label class="switch">
                                     <input
-                                        form="theme-form"
+                                        
                                         type="checkbox"
                                         name="theme"
                                         value="dark"
@@ -75,10 +78,11 @@
                             </div>
 
                             <button
-                                form="theme-form"
+                                
                                 type="submit"
                                 name="action"
                                 value="apply"
+                                formnovalidate
                                 class="link-btn">
                                 Apply
                             </button>
@@ -121,8 +125,7 @@
 
             </form>
 
-           <!-- Theme Form -->
-            <form id="theme-form" action="/ascii-art" method="POST"></form>
+
 
         </div>
  
