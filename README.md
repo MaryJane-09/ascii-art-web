@@ -43,6 +43,19 @@ I implemented the backend, including the HTTP handlers, ASCII art logic, cookie 
 
 This project helped me practise Go, HTTP requests and responses, HTML templates, file handling and connecting a backend to a browser interface.
 
-## Current limitation
+## Deployment preparation
 
-Generated results are stored in shared server variables. This makes the application suitable for local, single-user learning rather than public multi-user deployment. Isolating each user's results and adding automated tests are future improvements.
+The original shared result variables have been replaced with request-local data as an AI-assisted deployment improvement. Export regenerates the selected banner from the current form. Refreshing the page starts a new form; only the theme preference is retained in a cookie.
+
+The server accepts the hosting platform's `PORT` environment variable and defaults to 8080 locally. It limits input length and only accepts the three supported banners.
+
+Run the regression tests and build:
+
+```bash
+go test ./...
+go build -o app .
+```
+
+The tests cover generation, export, visitor isolation, all-banner previews, themes and invalid input.
+
+For a Render web service, use Go as the runtime, the `master` branch, build command `go test ./... && go build -o app .` and start command `./app`. No database or secrets are required. A live URL will be added only after deployment has been verified.
